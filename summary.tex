@@ -1,0 +1,47 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{xcolor,amsmath}
+\definecolor{ink}{HTML}{152C35}
+\definecolor{teal}{HTML}{08645A}
+\definecolor{muted}{HTML}{415863}
+\pdfinfo{/Title (3D Euclidean matching - verification summary) /Author (Anonymous)}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\renewcommand{\arraystretch}{1.32}
+\newcommand{\head}[1]{\par\vspace{7pt}{\large\sffamily\bfseries\color{teal}#1}\par}
+\begin{document}
+\color{ink}
+{\small\sffamily\color{muted} OPTIMIZATION PROBLEMS \quad / \quad 113b \hfill ANONYMOUS \quad / \quad 1 JAN 2027}\\[5pt]
+{\color{teal}\hrule height 1.1pt}
+\vspace{10pt}
+{\sffamily\bfseries\LARGE Three-dimensional Euclidean matching}\par
+{\sffamily\large Conditional lower bound \quad \textbf{\color{teal}0.299748309524} \quad \textsuperscript{*} unrefereed}
+\par\vspace{4pt}
+For independent uniform points in the unit cube, let $L_n$ be the minimum total matching length, with one unmatched point if $n$ is odd. The candidate concerns the almost sure limit of $L_n/n^{2/3}$. It depends on Gast's previous analytic reduction and the unchanged computational layers of that result.
+\head{One replacement in the directed sum}
+On each radial interval, the new calculation minimizes a conservative cosine bound over the entire interval. It compares the resulting angular estimate with the previous one and keeps the larger valid estimate on the same cell. The earlier contribution for that cell is included only once.
+\par\vspace{3pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+\hline
+{\sffamily Measure} & {\sffamily Gast, v2} & {\sffamily Candidate}\\
+\hline
+Positive cells & $52{,}471$ & $52{,}638$\\
+Longest-edge term $(\times 10^{17})$ & $11{,}402{,}912{,}939{,}705$ & $11{,}573{,}869{,}873{,}710$\\
+Total, rounded down & $0.299746599955$ & $\mathbf{0.299748309524}$\\
+\hline
+\end{tabular*}
+\par\vspace{3pt}
+The directed total increases by exactly $170956934005 / 10^{17}$. After replacement, the exact rational total is $0.29974830952487399554509321008401169$.
+\head{What the checks establish}
+Two implementations agree on the unrounded integer sums for both regions of the $72\times44\times24$ grid. The cross-check covers $101{,}466$ subcells in three disjoint ranges. It checks angular estimates on all $52{,}638$ positive cells. A separate lens calculation covers the $167$ newly positive cells and the $31$ cells where the old estimate was larger.
+\par
+The smaller control grid has one unresolved cell in the primary calculation. That cell receives zero credit there. The control grid contributes nothing to the claimed bound.
+\head{What remains conditional}
+Both implementations share Gast's geometric and numerical specification. Agreement of the sums does not independently establish the upstream reduction. The archive includes the proof of the change, source, replay instructions, raw sums and checksums.
+\par
+{\small\color{muted}Source: Johannes Gast, random-euclidean-matching, v2, revision \texttt{1c5c59b}, catalogue submission 1691. AI-assisted mathematics, implementation, verification and writing. No independent human review or formal verification is claimed.}
+\end{document}

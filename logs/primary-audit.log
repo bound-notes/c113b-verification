@@ -1,0 +1,38 @@
+elapsed 0s, peak RSS 3824 KiB
+==============================================================================
+STAGE 1: PURE-INTEGER / EXACT-FRACTION CORE, K_3D & NEGATIVE CONTROLS
+==============================================================================
+  [1. CONSTANTS PASS] PL/U < pi < PH/U (Machin14 & Hutton25 intersected, width < 10^-24) | PSI3_9_PUB/1e9=0.922784 < 922784335/1e9 < psi(3) < 922784336/1e9 (EM1024 & EM2048 intersected, width < 10^-20) | FP_TABLE len=31416 monotone
+    [PASS K1_zero_excess   ] ex=33333333 in [33333333,33333334] | gast=33333333 | int=False | pieces=['D'] | bug5_viol=True
+    [PASS K2_single_point  ] ex=-12500000 in [-12500000,-12500000] | gast=-12500000 | int=False | pieces=['B'] | bug5_viol=True
+    [PASS K3a_d0_below_l   ] ex=-37780000 in [-37780000,-37780000] | gast=-54446667 | int=False | pieces=['B', 'm+cD'] | bug5_viol=True
+    [PASS K3b_interior_pos ] ex=12500000 in [12500000,12500000] | gast=-2799480 | int=True | pieces=['b+aD'] | bug5_viol=True
+    [PASS K4_neg_radical   ] ex=-7280424 in [-7280424,-7280423] | gast=-17723215 | int=True | pieces=['b+aD'] | bug5_viol=True
+    [PASS K5a_C_clamped    ] ex=-28000000 in [-28000000,-28000000] | gast=-48588236 | int=False | pieces=['C', 'D'] | bug5_viol=True
+    [PASS K5b_kink_B_clamp ] ex=8153409 in [8153409,8153410] | gast=541666 | int=False | pieces=['B', 'b+aD'] | bug5_viol=True
+    [PASS K5c_10ulp_near_B ] ex=8874998 in [8874998,8874999] | gast=541666 | int=False | pieces=['B', 'b+aD'] | bug5_viol=True
+    [PASS K5d_B_lt_h       ] ex=8153409 in [8153409,8153410] | gast=-7791667 | int=False | pieces=['B', 'b+aD', 'D'] | bug5_viol=True
+    [PASS K5e_tie_C_eq_B   ] ex=-12500000 in [-12500000,-12500000] | gast=-31250000 | int=False | pieces=['C', 'B', 'D'] | bug5_viol=False
+    [PASS K5f_D_via_x_ge_B ] ex=33333333 in [33333333,33333334] | gast=33333333 | int=False | pieces=['D'] | bug5_viol=True
+  [PASS 1c-neg GUARDS/COLLISION] multi-kink collision at x=3/2 (ex=-U//8, pieces=['C', 'B', 'm+cD', 'b+aD', 'D']) & 3 bad-arg neg-ctrls REJECTED
+  [PASS 2a-0 ASIN/ACOS REF] asin(1/2) encloses pi/6 (w<1e-24) | acos(1/2) encloses pi/3 | Q2(-0.5,0,0)=[16666588,16668181] encloses U/6=16666666 | old atanh(1/2) neg-ctrl REJECTED
+  [PASS 2a-1 HEMISPHERE  ] ang3(0,0,0)=3183098855343009 f_00=7957747 | K3D(0,0,0)=[7932360,7981985] encloses U/(4*pi) | closed+comp(6 pts)=OK
+  [PASS 2a-2 ac_sym_60  ] q2=[60816052,60819237] encloses independent exact-Fraction bracket
+  [PASS 2a-2 ac_sym_90  ] q2=[54384601,54387785] encloses independent exact-Fraction bracket
+  [PASS 2a-2 ob_ac_90   ] q2=[20612215,20615399] encloses independent exact-Fraction bracket
+  [PASS 2a-2 ob_ac_asym ] q2=[32377714,32380501] encloses independent exact-Fraction bracket
+  [PASS 2a-2 ob_ob_60   ] q2=[10816052,10819237] encloses independent exact-Fraction bracket
+  [PASS 2a-2 ob_ob_asym ] q2=[11753077,11755864] encloses independent exact-Fraction bracket
+  [PASS 2a-2b OPP/SWAP  ] all 12 opposite-sign & zero-boundary cases enclose exact-Fraction ref + swap + lower_only==full
+  [PASS 2a-2b ANALYTIC  ] 6 exact analytic small examples + old-F1-bug counterexamples ALL PASS (old bug strictly rejected on both opp-sign branches)
+  [PASS 2a-2b CONSIST   ] 567 zero/boundary/all-regime triples: lower_only==full lower bound + swap invariance 100% OK
+  [PASS 2a-3 CONTAIN/BDRY] all 12 containment/disjoint/boundary/odd-half-grid controls OK
+  [PASS 2a-4 DUALITY     ] all 6 complementary duality pairs enclose (1+t)/2
+  [PASS 2a-5 K3D PROPS   ] K3D(1,0,0)=1/4 | K3D(-0.5,0.5,0.5) in [12500000,12500767] | K3D(0,0.6,0.8) in [34999999,35001374] | mono & S3 sym OK
+  [2b. REAL-GRID WITNESSES & 7 NEG-CTRLS PASS]
+    core_pos  : (15, 9, True, 2) f_pub=19919 -> f_s2=32931 <= k3d_lo=33110 (N=2048)
+    step_dip  : (15, 22, False, 12) f_new=18 < f_pub=212 => f_s2=212 (dip protected)
+    rescue_0+p: (10, 16, False, 13) f_pub=0 -> f_s2=157 <= k3d_lo=469 (N=256)
+    neg_ctrls : 7/7 same-cell/measure/hierarchy/range/forged REJECTED
+  [STAGE 1 PASS] All pure-integer/exact-Fraction controls PASSED (14166 ms)!
+finished code=0 elapsed=14.41s sampled peak RSS=21584 KiB

@@ -1,0 +1,118 @@
+elapsed 0s, peak RSS 3808 KiB
+==============================================================================
+STAGE 1: PURE-INTEGER / EXACT-FRACTION CORE, K_3D & NEGATIVE CONTROLS
+==============================================================================
+  [1. CONSTANTS PASS] PL/U < pi < PH/U (Machin14 & Hutton25 intersected, width < 10^-24) | PSI3_9_PUB/1e9=0.922784 < 922784335/1e9 < psi(3) < 922784336/1e9 (EM1024 & EM2048 intersected, width < 10^-20) | FP_TABLE len=31416 monotone
+    [PASS K1_zero_excess   ] ex=33333333 in [33333333,33333334] | gast=33333333 | int=False | pieces=['D'] | bug5_viol=True
+    [PASS K2_single_point  ] ex=-12500000 in [-12500000,-12500000] | gast=-12500000 | int=False | pieces=['B'] | bug5_viol=True
+    [PASS K3a_d0_below_l   ] ex=-37780000 in [-37780000,-37780000] | gast=-54446667 | int=False | pieces=['B', 'm+cD'] | bug5_viol=True
+    [PASS K3b_interior_pos ] ex=12500000 in [12500000,12500000] | gast=-2799480 | int=True | pieces=['b+aD'] | bug5_viol=True
+    [PASS K4_neg_radical   ] ex=-7280424 in [-7280424,-7280423] | gast=-17723215 | int=True | pieces=['b+aD'] | bug5_viol=True
+    [PASS K5a_C_clamped    ] ex=-28000000 in [-28000000,-28000000] | gast=-48588236 | int=False | pieces=['C', 'D'] | bug5_viol=True
+    [PASS K5b_kink_B_clamp ] ex=8153409 in [8153409,8153410] | gast=541666 | int=False | pieces=['B', 'b+aD'] | bug5_viol=True
+    [PASS K5c_10ulp_near_B ] ex=8874998 in [8874998,8874999] | gast=541666 | int=False | pieces=['B', 'b+aD'] | bug5_viol=True
+    [PASS K5d_B_lt_h       ] ex=8153409 in [8153409,8153410] | gast=-7791667 | int=False | pieces=['B', 'b+aD', 'D'] | bug5_viol=True
+    [PASS K5e_tie_C_eq_B   ] ex=-12500000 in [-12500000,-12500000] | gast=-31250000 | int=False | pieces=['C', 'B', 'D'] | bug5_viol=False
+    [PASS K5f_D_via_x_ge_B ] ex=33333333 in [33333333,33333334] | gast=33333333 | int=False | pieces=['D'] | bug5_viol=True
+  [PASS 1c-neg GUARDS/COLLISION] multi-kink collision at x=3/2 (ex=-U//8, pieces=['C', 'B', 'm+cD', 'b+aD', 'D']) & 3 bad-arg neg-ctrls REJECTED
+  [PASS 2a-0 ASIN/ACOS REF] asin(1/2) encloses pi/6 (w<1e-24) | acos(1/2) encloses pi/3 | Q2(-0.5,0,0)=[16666588,16668181] encloses U/6=16666666 | old atanh(1/2) neg-ctrl REJECTED
+  [PASS 2a-1 HEMISPHERE  ] ang3(0,0,0)=3183098855343009 f_00=7957747 | K3D(0,0,0)=[7932360,7981985] encloses U/(4*pi) | closed+comp(6 pts)=OK
+  [PASS 2a-2 ac_sym_60  ] q2=[60816052,60819237] encloses independent exact-Fraction bracket
+  [PASS 2a-2 ac_sym_90  ] q2=[54384601,54387785] encloses independent exact-Fraction bracket
+  [PASS 2a-2 ob_ac_90   ] q2=[20612215,20615399] encloses independent exact-Fraction bracket
+  [PASS 2a-2 ob_ac_asym ] q2=[32377714,32380501] encloses independent exact-Fraction bracket
+  [PASS 2a-2 ob_ob_60   ] q2=[10816052,10819237] encloses independent exact-Fraction bracket
+  [PASS 2a-2 ob_ob_asym ] q2=[11753077,11755864] encloses independent exact-Fraction bracket
+  [PASS 2a-2b OPP/SWAP  ] all 12 opposite-sign & zero-boundary cases enclose exact-Fraction ref + swap + lower_only==full
+  [PASS 2a-2b ANALYTIC  ] 6 exact analytic small examples + old-F1-bug counterexamples ALL PASS (old bug strictly rejected on both opp-sign branches)
+  [PASS 2a-2b CONSIST   ] 567 zero/boundary/all-regime triples: lower_only==full lower bound + swap invariance 100% OK
+  [PASS 2a-3 CONTAIN/BDRY] all 12 containment/disjoint/boundary/odd-half-grid controls OK
+  [PASS 2a-4 DUALITY     ] all 6 complementary duality pairs enclose (1+t)/2
+  [PASS 2a-5 K3D PROPS   ] K3D(1,0,0)=1/4 | K3D(-0.5,0.5,0.5) in [12500000,12500767] | K3D(0,0.6,0.8) in [34999999,35001374] | mono & S3 sym OK
+  [2b. REAL-GRID WITNESSES & 7 NEG-CTRLS PASS]
+    core_pos  : (15, 9, True, 2) f_pub=19919 -> f_s2=32931 <= k3d_lo=33110 (N=2048)
+    step_dip  : (15, 22, False, 12) f_new=18 < f_pub=212 => f_s2=212 (dip protected)
+    rescue_0+p: (10, 16, False, 13) f_pub=0 -> f_s2=157 <= k3d_lo=469 (N=256)
+    neg_ctrls : 7/7 same-cell/measure/hierarchy/range/forged REJECTED
+  [STAGE 1 PASS] All pure-integer/exact-Fraction controls PASSED (14821 ms)!
+==============================================================================
+STAGE 2 GRID 72x44x24 ri=[1,72) (PURE INTEGER FP_TABLE ONLY, G4 DISABLED)
+==============================================================================
+  [DOMAIN] ri=(1, 72) | valid_rt_boxes=3474 | rate_tuples=13896 | subcells=101466 | time=27017 ms
+  [SINGLE-REPLACEMENT & LAYER INVARIANTS PASS] 4-class={'zero': 48828, 'non_rescued_pos': 52471, 'rescued_fp_ver': 167, 'rescued_fp_unp': 0} (sum==subcells=101466) | old Step-0 replaced ONCE (non_rescued_pos=52471) | order@1e17: 0 <= s0 <= fp_only <= full (core/shell/inc ALL PASS)
+  [STEP 0 BASELINE (denom=10^17, INTEGER ONLY)]
+    cells       : 52471 (core=3185, shell=49286, step_dips=31)
+    core_floor  : 2116329999716 / 10^17 | shell_floor : 9286582939989 / 10^17 | inc_floor : 11402912939705 / 10^17
+    [vs PUBLIC gain3.json EXACT ZERO-DIFF PASS] cells=52471==52471 | diff(core,shell,inc)=(0, 0, 0)
+  [CERTIFIED CONSERVATIVE FP_ONLY LOWER BOUND (EXCLUDES ALL UNPROVED & 3-PT-DIFF CELLS)]
+    cells       : 52638 (core=3261, shell=49377; Step0=52471 + fp_verified=167/167; excluded_unproved=0)
+    core_floor  : 2195164869860 / 10^17 | shell_floor : 9378705003849 / 10^17 | inc_floor : 11573869873710 / 10^17
+    exact_bound : [11573869873710 / 10^17, 11573869873711 / 10^17)  (conservative floor = 11573869873710 / 10^17)
+    delta vs Step0 (exact int @10^17) : core=+78834870144 | shell=+92122063860 | inc=+170956934005 (non_resc_deltas=(78822650122,92122013843) + fp_ver_resc=12270038; excluded_unp=0)
+    [SINGLE-REPLACEMENT COMPARISON vs UPSTREAM PUBLIC RATIONAL BASELINES (72x44x24, ZERO HP)]
+      vs gain3.json   (11402912939705/10^17): replace ONCE => net_gain = +170956934005 / 10^17
+      vs gain_arb.log ([11403213355193,11403213355194]/10^17, exact Fraction parsed from decimal +/- rad): replace ONCE =>
+        conservative (vs upper end): >= +170656518516 / 10^17 (exact >= 170656518516539921703887954893791 / 10^38)
+        full rational interval     : [+170656518516, +170656518518] / 10^17 ([170656518516539921703887954893791, 170656518517539921703887954893809] / 10^38)
+      NOTE: Full C_113b combination requires verified upstream rational base (excluding old d=3 increment ONCE).
+  [STEP-DIP PROTECTION AUDIT (f_new < f_pub => f_step2 = max(f_pub, f_new) = f_pub)]
+    step_dip_cells = 31 (zero regression: every dip cell retains f_pub > f_new)
+      STEP_DIP cell=(19, 52, False, 26) A=-29093165 u:-36117886->-36049826 v:-77245628->-76987729 | f_new=0 < f_pub=34 => kept f_s2=34
+      STEP_DIP cell=(19, 56, False, 27) A=-27778381 u:-35529814->-35473351 v:-77732850->-77518890 | f_new=264 < f_pub=282 => kept f_s2=282
+      STEP_DIP cell=(21, 68, False, 28) A=-26358789 u:-36297456->-36257790 v:-77381261->-77245272 | f_new=672 < f_pub=719 => kept f_s2=719
+      STEP_DIP cell=(23, 55, False, 25) A=-28483100 u:-37558678->-37487196 v:-74480994->-74257234 | f_new=1541 < f_pub=1569 => kept f_s2=1569
+      STEP_DIP cell=(25, 50, False, 22) A=-31239766 u:-39755373->-39655372 v:-72633538->-72345543 | f_new=104 < f_pub=156 => kept f_s2=156
+      STEP_DIP cell=(28, 69, False, 26) A=-27410131 u:-40261916->-40210477 v:-72717597->-72585329 | f_new=2183 < f_pub=2201 => kept f_s2=2201
+      STEP_DIP cell=(32, 56, False, 21) A=-31408619 u:-43517253->-43419750 v:-69628036->-69408658 | f_new=20 < f_pub=168 => kept f_s2=168
+      STEP_DIP cell=(32, 65, False, 24) A=-28139090 u:-42039127->-41971483 v:-69894512->-69742316 | f_new=3809 < f_pub=3827 => kept f_s2=3827
+      STEP_DIP cell=(33, 60, False, 22) A=-30720579 u:-43940540->-43855437 v:-69557139->-69371465 | f_new=232 < f_pub=258 => kept f_s2=258
+      STEP_DIP cell=(34, 65, False, 23) A=-30410738 u:-44702920->-44630102 v:-69664133->-69509931 | f_new=75 < f_pub=119 => kept f_s2=119
+      STEP_DIP cell=(37, 49, False, 15) A=-34464294 u:-45974118->-45811402 v:-66137843->-65821207 | f_new=0 < f_pub=70 => kept f_s2=70
+      STEP_DIP cell=(37, 65, False, 22) A=-30704963 u:-45993563->-45913839 v:-68120000->-67964863 | f_new=37 < f_pub=303 => kept f_s2=303
+      STEP_DIP cell=(37, 69, False, 23) A=-30297959 u:-46115692->-46046240 v:-68484323->-68349175 | f_new=0 < f_pub=260 => kept f_s2=260
+      STEP_DIP cell=(39, 28, True, 3) A=-13224129 u:-13357661->-13320680 v:-93101317->-93033048 | f_new=6267 < f_pub=6355 => kept f_s2=6355
+      STEP_DIP cell=(39, 64, False, 21) A=-31252650 u:-46984785->-46897138 v:-67164005->-67002194 | f_new=0 < f_pub=152 => kept f_s2=152
+      ... (16 more step-dip cells persisted in JSON)
+  [RESCUED-CELL INDEPENDENT FP_TABLE RIEMANN K_3D AUDIT]
+    rescued=167 (core=76, shell=91) | status={'FP_VERIFIED': 167, 'FP_UNPROVED': 0} | causes={'bound_trunc_nonpos_sum': 0, 'cosine_rescue_from_zero_K': 167} | max_N=2048 | rescued_mass=12270038/10^17 (verified=12270038, excluded_unp=0)
+    first_rescued: cell=(14, 53, False, 29) cause=cosine_rescue_from_zero_K A=-26261743 u:-31715338->-31667719 v:-81376384->-81131510 f_s2=229 <= fp_lo=515 (N=256)
+  [NON-CREDITED DIAGNOSTIC: 3-POINT (u_env,v_env) DIFFERENCE LOCATOR (EXCLUDED FROM FP_ONLY)]
+    diff3pt_cells=35 (fp_table_verified=35/35, unverified=0) | extra_mass@1e17=3803 (NOT added to FP_ONLY!)
+      DIFF3PT cell=(18, 49, False, 27) core=False st=FP_VERIFIED(N=256) | A=-23177599 u:-29612937/-29604447/-29540418 v:-84566061/-84337510/-84276001 | f(pub/env/ex)=(0,115,101) | fp_lo_3pt=382 | extra@1e17=15
+      DIFF3PT cell=(18, 70, False, 29) core=False st=FP_VERIFIED(N=256) | A=-26120713 u:-34882636/-34878288/-34850733 v:-79965503/-79877938/-79837904 | f(pub/env/ex)=(0,75,0) | fp_lo_3pt=194 | extra@1e17=0
+      DIFF3PT cell=(19, 52, False, 26) core=False st=FP_VERIFIED(N=256) | A=-29093165 u:-36117886/-36106909/-36049826 v:-77245628/-77068732/-76987729 | f(pub/env/ex)=(34,113,0) | fp_lo_3pt=225 | extra@1e17=12
+      DIFF3PT cell=(21, 39, False, 29) core=False st=FP_VERIFIED(N=256) | A=-3545402 u:-8756581/-8752694/-8632143 v:-99107350/-98687564/-98680717 | f(pub/env/ex)=(0,54,0) | fp_lo_3pt=347 | extra@1e17=32
+      DIFF3PT cell=(21, 68, False, 28) core=False st=FP_VERIFIED(N=256) | A=-26358789 u:-36297456/-36291500/-36257790 v:-77381261/-77292595/-77245272 | f(pub/env/ex)=(719,925,672) | fp_lo_3pt=1147 | extra@1e17=11
+      DIFF3PT cell=(23, 39, False, 26) core=False st=FP_VERIFIED(N=256) | A=-8240891 u:-13904831/-13897164/-13764124 v:-96852368/-96431113/-96411903 | f(pub/env/ex)=(0,373,356) | fp_lo_3pt=669 | extra@1e17=285
+      DIFF3PT cell=(25, 33, False, 20) core=False st=FP_VERIFIED(N=256) | A=1298781 u:-1813114/-1810056/-1688123 v:-99968978/-99610554/-99609012 | f(pub/env/ex)=(0,1168,1126) | fp_lo_3pt=1577 | extra@1e17=1161
+      DIFF3PT cell=(25, 40, False, 23) core=False st=FP_VERIFIED(N=256) | A=-13965981 u:-20437860/-20424455/-20286773 v:-92777725/-92383602/-92342598 | f(pub/env/ex)=(0,627,518) | fp_lo_3pt=836 | extra@1e17=541
+      DIFF3PT cell=(25, 50, False, 22) core=False st=FP_VERIFIED(N=256) | A=-31239766 u:-39755373/-39735056/-39655372 v:-72633538/-72451338/-72345543 | f(pub/env/ex)=(156,407,104) | fp_lo_3pt=452 | extra@1e17=105
+      DIFF3PT cell=(26, 48, False, 21) core=False st=FP_VERIFIED(N=256) | A=-29961176 u:-38412476/-38389870/-38298057 v:-75002411/-74790748/-74685564 | f(pub/env/ex)=(0,56,0) | fp_lo_3pt=257 | extra@1e17=20
+      DIFF3PT cell=(29, 36, False, 19) core=False st=FP_VERIFIED(N=256) | A=-12721653 u:-18259160/-18238170/-18039804 v:-94419079/-93913123/-93874476 | f(pub/env/ex)=(0,317,282) | fp_lo_3pt=520 | extra@1e17=594
+      DIFF3PT cell=(31, 32, False, 10) core=False st=FP_VERIFIED(N=256) | A=-9034188 u:-12296635/-12274065/-12024132 v:-97287191/-96677078/-96654281 | f(pub/env/ex)=(0,569,383) | fp_lo_3pt=621 | extra@1e17=1647
+      DIFF3PT cell=(32, 48, False, 17) core=False st=FP_VERIFIED(N=256) | A=-33682019 u:-43556657/-43519727/-43410607 v:-68262285/-68069894/-67933672 | f(pub/env/ex)=(0,90,0) | fp_lo_3pt=279 | extra@1e17=55
+      DIFF3PT cell=(32, 65, False, 24) core=False st=FP_VERIFIED(N=256) | A=-28139090 u:-42039127/-42024989/-41971483 v:-69894512/-69810073/-69742316 | f(pub/env/ex)=(3827,3915,3809) | fp_lo_3pt=3959 | extra@1e17=184
+      DIFF3PT cell=(33, 33, False, 14) core=False st=FP_VERIFIED(N=256) | A=-13424600 u:-17739173/-17704287/-17432604 v:-94603741/-93979450/-93934867 | f(pub/env/ex)=(0,200,0) | fp_lo_3pt=408 | extra@1e17=679
+      DIFF3PT cell=(34, 35, False, 13) core=False st=FP_VERIFIED(N=256) | A=-17531528 u:-23350425/-23308917/-23059523 v:-91111211/-90561893/-90495188 | f(pub/env/ex)=(0,18,0) | fp_lo_3pt=202 | extra@1e17=55
+      DIFF3PT cell=(37, 29, False, 2) core=False st=FP_VERIFIED(N=256) | A=-12899633 u:-14193030/-14136259/-13739449 v:-96128950/-95288799/-95246309 | f(pub/env/ex)=(0,317,75) | fp_lo_3pt=411 | extra@1e17=1882
+      DIFF3PT cell=(39, 28, True, 3) core=True st=FP_VERIFIED(N=256) | A=-13224129 u:-13357661/-13352689/-13320680 v:-93101317/-93037772/-93033048 | f(pub/env/ex)=(6355,6504,6267) | fp_lo_3pt=6715 | extra@1e17=3699
+      DIFF3PT cell=(39, 54, False, 17) core=False st=FP_VERIFIED(N=256) | A=-33242594 u:-46857000/-46819871/-46723724 v:-66047444/-65916203/-65801397 | f(pub/env/ex)=(0,65,0) | fp_lo_3pt=198 | extra@1e17=26
+      DIFF3PT cell=(39, 61, False, 20) core=False st=FP_VERIFIED(N=256) | A=-31761067 u:-46964398/-46938191/-46866070 v:-66890808/-66795633/-66709280 | f(pub/env/ex)=(0,156,0) | fp_lo_3pt=261 | extra@1e17=21
+      DIFF3PT cell=(39, 64, False, 21) core=False st=FP_VERIFIED(N=256) | A=-31252650 u:-46984785/-46961783/-46897138 v:-67164005/-67079671/-67002194 | f(pub/env/ex)=(152,220,0) | fp_lo_3pt=294 | extra@1e17=18
+      DIFF3PT cell=(40, 62, False, 20) core=False st=FP_VERIFIED(N=256) | A=-31664365 u:-47359289/-47333058/-47262082 v:-66513943/-66423452/-66338971 | f(pub/env/ex)=(0,189,180) | fp_lo_3pt=300 | extra@1e17=23
+      DIFF3PT cell=(40, 65, False, 21) core=False st=FP_VERIFIED(N=256) | A=-31040147 u:-47273204/-47250218/-47186408 v:-66707148/-66626954/-66550918 | f(pub/env/ex)=(236,262,93) | fp_lo_3pt=449 | extra@1e17=20
+      DIFF3PT cell=(41, 56, False, 17) core=False st=FP_VERIFIED(N=256) | A=-32848444 u:-47547797/-47511180/-47418652 v:-65784157/-65665400/-65557368 | f(pub/env/ex)=(28,146,0) | fp_lo_3pt=192 | extra@1e17=48
+      DIFF3PT cell=(43, 40, False, 7) core=False st=FP_VERIFIED(N=256) | A=-29076615 u:-38955049/-38871595/-38635838 v:-75326773/-74954905/-74792283 | f(pub/env/ex)=(0,62,0) | fp_lo_3pt=299 | extra@1e17=208
+      ... (10 more 3-pt diff cells persisted in JSON)
+  [F1 OPPOSITE-SIGN AUDIT, CONSERVATIVE FALLBACK & DIFF REPORT]
+    opp_sign_rescued=2 (core=0, shell=2) | opp_sign_branch_invoked_rescued=2 (q2_opp_calls=765, ver=2, unproved=0) | opp_sign_diff3pt_invoked=1
+    final_failed_cells=0 | conservative_fallback=FP_ONLY (unproved_reverted=0, reverted_mass=0/10^17; excluded_diff3pt_all=35 [unverified=0], excluded_diff3pt_all_extra_mass=3803/10^17; total_excluded_extra=35 [unproved=0 + diff3pt_all=35]; FP_ONLY-full=(core:+0, shell:+0, inc:+0), fp_only_equals_full=True)
+    lower_only_vs_full_mismatches=0 | f1_diff_cells=3 (status_flips=0)
+    [ALL F1 OPPOSITE-SIGN DIFFERENCES (FIXED vs PRE-FIX LEGACY SHADOW, 3 cells; DIFF3PT mass is full term3, NOT incremental term3-term2)]
+      F1_DIFF[RESCUED] cell=(24, 34, False, 22) core=False opp_calls=255 | A=1673848 u=-1771039 v=-99542134 target_f=1808 | FIXED=(FP_VERIFIED, fp_lo=2260, N=256) vs LEGACY_F1=(FP_VERIFIED, fp_lo=2264, N=256) | delta_lo(legacy-fixed)=+4 | total_mass@1e17=1651
+      F1_DIFF[RESCUED] cell=(25, 33, False, 20) core=False opp_calls=255 | A=1298781 u=-1688123 v=-99609012 target_f=1126 | FIXED=(FP_VERIFIED, fp_lo=1642, N=256) vs LEGACY_F1=(FP_VERIFIED, fp_lo=1646, N=256) | delta_lo(legacy-fixed)=+4 | total_mass@1e17=1119
+      F1_DIFF[DIFF3PT] cell=(25, 33, False, 20) core=False opp_calls=255 | A=1298781 u=-1810056 v=-99610554 target_f=1168 | FIXED=(FP_VERIFIED, fp_lo=1577, N=256) vs LEGACY_F1=(FP_VERIFIED, fp_lo=1580, N=256) | delta_lo(legacy-fixed)=+3 | total_mass@1e17=1161
+==============================================================================
+PRIMARY VERIFIER COMPLETED (ZERO FLOATS, FP_TABLE ONLY, total=41842 ms)
+  SUMMARY 72x44x24 ri=(1, 72): Step0=52471 (11402912939705/10^17) | FP_ONLY=52638 core=2195164869860 shell=9378705003849 inc=11573869873710/10^17 | status={'FP_VERIFIED': 167, 'FP_UNPROVED': 0} | dips=31 | opp_resc=2/2 (f1_diff=3, flip=0) | diff3pt_diag=35(ver=35, +3803/10^17 NOT credited)
+finished code=0 elapsed=42.04s sampled peak RSS=30608 KiB

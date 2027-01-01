@@ -1,0 +1,74 @@
+elapsed 0s, peak RSS 3776 KiB
+==============================================================================
+CROSS-CHECKER CONTROLS (ROUTES 2A, 2B, 2C — ALL 6 GROUPS, ZERO FLOATS)
+==============================================================================
+  [START CTRL 2A] acos_w_exact 13 regimes + S_3 spherical-triangle K_3D + neg-ctrls
+  [CTRL 2A.0] testing extreme & regime-boundary inputs for acos_w_exact (strict interval verification)...
+  [PASS CTRL 2A.0] all 23 extreme & regime-boundary acos_w_exact cases strictly certified!
+  [CTRL 2A.1] testing bounded acos_w_exact & _asin_pos_bounds_w with independent exact truths + neg-ctrls...
+  [PASS CTRL 2A.1] all 13 acos_w_exact regimes + exact pi/3, pi/6, pi/4-pi/4-shift & atanh/acos(3/4) neg-ctrls OK (acos(1/2)=[10471975511965977,10471975511965978], acos(3/4)=[7227342478134156,7227342478134157])
+  [CTRL 2A.2] S3(-0.5,-0.25,+0.5) all 6 perms = [4330298, 4330298, 4330298, 4330298, 4330298, 4330298] | indep exact=[4330298,4330299] (bound_u=3125000)
+  [CTRL 2A.2] angle widths: pi_w=1, th_w=3, ph_w=3, ps_w=2 | th_ex=[21875031202784181,21875031202784184] ph_ex=[25665645925288494,25665645925288497] ps_ex=[13652273956337227,13652273956337229]
+  [CTRL 2A.2] S3(+0.2,+0.5,+0.8)  all 6 perms = [39116981, 39116981, 39116981, 39116981, 39116981, 39116981] | recomputed_u=39116981 | acos-ref=[39116981,39116982] | half-ang-ref=[39116981,39116982] | 2A_angles: th=[21875031202784181,21875031202784182] ph=[25665645925288495,25665645925288496] ps=[13652273956337227,13652273956337228] | v_terms_at_W=(9591663046625439,28875041187675118,-38498468887932744,4095682186901168)
+  [PASS ROUTE 2A] W=10^16 spherical-triangle K_3D OK (K(0,0,0)=7957747, K(-0.5,0.5,0.5)=12500000==1/8, K(0,0.6,0.8)=35000000==7/20, K(-0.5,0,0.5)=6723724 in [6723724,6723725], S3=[4330298, 4330298, 4330298, 4330298, 4330298, 4330298], domain/inflated neg-ctrls REJECTED)
+  [PASS CTRL 2A] (176 ms) (4330298, 39116981, 39116982)
+  [START CTRL 2B-reflect] 13-pt ref, narrow-iv, pi/4, pi/2 past-half, 1-ULP refl, pi-nbhd, trig_pts
+  [PASS CTRL 2B-reflect] (29 ms) 13-pt ref, narrow-iv, pi/4, pi/2 past-half [W-1,W], 1-ULP refl pos/neg, pi-nbhd, trig_pts monotone OK
+  [START CTRL 2B-quads] exact _lens3_prob irrational/boundary + all 4 quadrants lower_only==full
+  [PASS CTRL 2B-quads] (216 ms) exact _lens3_prob irrational/boundary checks + all 4 quadrants lower_only==full + subtraction neg-ctrl OK
+  [START CTRL 2B-odd] all 6 odd-div-2 branches + preserved q2_gp1_even + odd 1D lens + OOB neg-ctrl
+  [PASS CTRL 2B-odd] (0 ms) all 6 odd-div-2 + preserved q2_gp1_even=[7500000000000000,7500000000000000] + odd 1D + OOB OK
+  [START CTRL 2B-lens1D] 1D Gauss-Bonnet spherical-lens benchmarks (with per-panel timing)
+    [2B-lens1D (-1,0,0)] bracket=[7920308,7995346] gap=75038 | panels=481 acos=1917 reg3_it=1712 | 989 ms (2057 us/panel)
+    [2B-lens1D (0,0,0)] bracket=[7948377,7967131] gap=18754 | panels=2017 acos=8046 reg3_it=3670 | 5216 ms (2586 us/panel)
+    [2B-lens1D (-0.5,0.5,0.5)] bracket=[12499999,12500001] gap=2 | panels=2 acos=3 reg3_it=6 | 4 ms (2115 us/panel)
+    [2B-lens1D (0,3/5,4/5)] bracket=[34999999,35000001] gap=2 | panels=2 acos=2 reg3_it=2 | 1 ms (737 us/panel)
+    [2B-lens1D S3_m5_m25_p5] bracket=[4318377,4342228] gap=23851 | panels=482 acos=5739 reg3_it=4980 | 5450 ms (11307 us/panel)
+    [2B-lens1D S3_m5_p5_m25] bracket=[4318377,4342228] gap=23851 | panels=482 acos=5739 reg3_it=4980 | 6063 ms (12579 us/panel)
+    [2B-lens1D S3_p5_m5_m25] bracket=[4318377,4342228] gap=23851 | panels=482 acos=5739 reg3_it=4980 | 6215 ms (12894 us/panel)
+    [2B-lens1D S3(+0.2,+0.5,+0.8)] bracket=[39116700,39117263] gap=563 | panels=2018 acos=24195 reg3_it=12434 | 16400 ms (8126 us/panel)
+  [PASS CTRL 2B-lens1D] (40341 ms) K(0,0,0)=[7948377,7967131], K(-0.5,0.5,0.5)=[12499999,12500001]==1/8, K(0,0.6,0.8)=[34999999,35000001]==7/20, S3=[(4318377, 4342228), (4318377, 4342228), (4318377, 4342228)]
+  [START CTRL 2C-bnb] monotone interval B&B + B_q^2<=A_q*C_q (K3b & K4 + +1-ULP neg-ctrls)
+  [CTRL 2C-bnb DIAGNOSTICS] checking all 16 B&B cases...
+    [OK   K1_zero_excess  ] [l,h]=[1,3/2] L=1 m=0 b=0 C=1/2 B=2 | pts=(D=1:R=1,f=1/2; D=3/2:R=3/2,f=1/3) | got=(33333333, 1/3) exp=1/3 | bnb(fl)=True bnb(fl+1)=False
+    [OK   K2_single_point ] [l,h]=[1,1] L=1 m=1 b=1 C=1 B=3/2 | pts=(D=1:R=3/2,f=-1/8) | got=(-12500000, -1/8) exp=-1/8 | bnb(fl)=True bnb(fl+1)=False
+    [OK   K3a_d0_below_l  ] [l,h]=[1,3/2] L=1 m=1 b=3/2 C=1 B=17/10 | pts=(D=1:R=83/50,f=-1889/5000; D=35/33:R=17/10,f=-11903/33000; D=3/2:R=17/10,f=3/25) | got=(-37780000, -1889/5000) exp=-1889/5000 | bnb(fl)=True bnb(fl+1)=False
+    [OK   K3b_interior_pos] [l,h]=[1,3/2] L=1 m=1 b=9/16 C=1 B=2 | pts=(D=1:R=21/16,f=71/512; D=3/2:R=27/16,f=103/768) | got=(12500000, 1/8) exp=1/8 | bnb(fl)=True bnb(fl+1)=False
+    [OK   K4_neg_radical  ] [l,h]=[4/5,1] L=7/8 m=1 b=5/8 C=1 B=2 | pts=(D=4/5:R=49/40,f=-19/280; D=1:R=11/8,f=-1/14) | got=(-7280424, None) exp=None | bnb(fl)=True bnb(fl+1)=False
+    [OK   K5a_C_clamped   ] [l,h]=[1,17/10] L=1 m=0 b=0 C=8/5 B=9/5 | pts=(D=1:R=8/5,f=-7/25; D=8/5:R=8/5,f=5/16; D=17/10:R=17/10,f=5/17) | got=(-28000000, -7/25) exp=-7/25 | bnb(fl)=True bnb(fl+1)=False
+    [OK   K5b_kink_B_clamp] [l,h]=[1,6/5] L=1 m=1 b=3/5 C=1 B=57/40 | pts=(D=1:R=27/20,f=71/800; D=11/10:R=57/40,f=287/3520; D=6/5:R=57/40,f=131/768) | got=(8153409, 287/3520) exp=287/3520 | bnb(fl)=True bnb(fl+1)=False
+    [OK   K5c_10ulp_near_B] [l,h]=[1,6/5] L=1 m=1 b=3/5 C=1 B=13500001/10000000 | pts=(D=1:R=27/20,f=71/800; D=7500001/7500000:R=13500001/10000000,f=159749997000007/1800000240000000; D=6/5:R=13500001/10000000,f=20583324333333/80000000000000) | got=(8874998, 159749997000007/1800000240000000) exp=159749997000007/1800000240000000 | bnb(fl)=True bnb(fl+1)=False
+    [OK   K5d_B_lt_h      ] [l,h]=[1,3/2] L=1 m=1 b=3/5 C=1 B=57/40 | pts=(D=1:R=27/20,f=71/800; D=11/10:R=57/40,f=287/3520; D=57/40:R=57/40,f=20/57; D=3/2:R=3/2,f=1/3) | got=(8153409, 287/3520) exp=287/3520 | bnb(fl)=True bnb(fl+1)=False
+    [OK   K5e_tie_C_eq_B  ] [l,h]=[1,8/5] L=1 m=0 b=0 C=3/2 B=3/2 | pts=(D=1:R=3/2,f=-1/8; D=3/2:R=3/2,f=1/3; D=8/5:R=8/5,f=5/16) | got=(-12500000, -1/8) exp=-1/8 | bnb(fl)=True bnb(fl+1)=False
+    [OK   K5f_D_via_x_ge_B] [l,h]=[13/10,3/2] L=1 m=1 b=1 C=1 B=6/5 | pts=(D=13/10:R=13/10,f=5/13; D=3/2:R=3/2,f=1/3) | got=(33333333, 1/3) exp=1/3 | bnb(fl)=True bnb(fl+1)=False
+    [OK   Kcol_ep_5line   ] [l,h]=[1,3/2] L=1 m=51/100 b=3/8 C=3/2 B=3/2 | pts=(D=1:R=3/2,f=-1/8; D=3/2:R=3/2,f=1/3) | got=(-12500000, -1/8) exp=-1/8 | bnb(fl)=True bnb(fl+1)=False
+    [OK   Kcol_int_5line  ] [l,h]=[5/4,7/4] L=1 m=51/100 b=3/8 C=3/2 B=3/2 | pts=(D=5/4:R=3/2,f=1/8; D=3/2:R=3/2,f=1/3; D=7/4:R=7/4,f=2/7) | got=(12500000, 1/8) exp=1/8 | bnb(fl)=True bnb(fl+1)=False
+    [OK   Kneg_pyt_neg    ] [l,h]=[3/4,1] L=3/5 m=1 b=1 C=1 B=1 | pts=(D=3/4:R=1,f=-31/360; D=1:R=1,f=3/10) | got=(-8611112, -31/360) exp=-31/360 | bnb(fl)=True bnb(fl+1)=False
+    [OK   K0_zero_tgt_pyt ] [l,h]=[1/2,1] L=4/5 m=1 b=11/20 C=1/2 B=1 | pts=(D=1/2:R=37/40,f=11/256; D=3/5:R=1,f=0; D=1:R=1,f=2/5) | got=(0, 0) exp=0 | bnb(fl)=True bnb(fl+1)=False
+    [OK   Kneg_mcD_int    ] [l,h]=[11/10,17/10] L=19/10 m=8/5 b=7/2 C=1 B=4 | pts=(D=11/10:R=1163/500,f=-147569/1045000; D=17/10:R=1361/500,f=-227321/1615000) | got=(-15062203, None) exp=None | bnb(fl)=True bnb(fl+1)=False
+  [PASS CTRL 2C-bnb] (3060 ms) homogeneity(5 pieces) + 16/16 B&B cases PASS (K3b=U//8 int, K4=-7280424, K0=0, Kneg_mcD=-15062203, ALL +1-ULP REJECTED) + subcell-partition PASS (2 C==U + 2 C>U x 4 j_sub) + real-box E2E PASS (core@(15, 9): 15sub/14pos, shell@(9, 14): 15sub/1pos, Y(r)>Y(R)@(15,22): 15sub/3pos)
+  [PASS CTRL SUMMARY (ALL 6 GROUPS)] total=43825 ms | groups_ms={'2A': 176, '2B-reflect': 29, '2B-quads': 216, '2B-odd': 0, '2B-lens1D': 40341, '2C-bnb': 3060}
+==============================================================================
+CROSS-CHECK GRID 72x44x24 ri=[54,72) (ROUTES 2A + 2B + 2C)
+==============================================================================
+  [PROGRESS 72x44x24 ri=62/72] elapsed=24858 ms | 2C=14112/14112 2A=11293 2B_resc=30/30 dips=6 2B_calls=36 2B_panels=7088
+  [PROGRESS 72x44x24 ri=70/72] elapsed=45966 ms | 2C=29232/29232 2A=24146 2B_resc=59/59 dips=7 2B_calls=66 2B_panels=9416
+elapsed 90s, peak RSS 32720 KiB
+  [PROGRESS 72x44x24 ri=72/72] elapsed=52212 ms | 2C=33264/33264 2A=27680 2B_resc=64/64 dips=9 2B_calls=73 2B_panels=11608
+  [ROUTE 2C PASS] ALL 33264/33264 subcells (both u_ex & v_ex) certified via monotone B&B + B_q^2<=A_q*C_q (ZERO kinks/sqrt)!
+  [ROUTE 2A PASS] ALL 27680/27680 positive cells (non-rescued + rescued) verified vs W=10^16 spherical-triangle K_3D!
+  [ROUTE 2B PASS] Rescued cells verified via direct 1D Gauss-Bonnet lens integral: 64/64 (min_margin=0) | dips=9 | calls=73 panels=11608
+  [ROUTE 2B DIP-CELL DIAGNOSTIC (9 cell(s))]
+    DIP cell=(56, 57, False, 11) | A=-34246727 u:-52505480->-52313062 v:-60144440->-59897046 | f_pub=80 f_new=0 | Route2B_1D_lens=[194, 196] (f_pub <= hi: True)
+    DIP cell=(57, 61, False, 13) | A=-32874567 u:-52635482->-52472096 v:-59915007->-59708628 | f_pub=527 f_new=509 | Route2B_1D_lens=[719, 723] (f_pub <= hi: True)
+    DIP cell=(57, 63, False, 14) | A=-32483041 u:-52745556->-52595566 v:-60105597->-59916138 | f_pub=587 f_new=541 | Route2B_1D_lens=[740, 744] (f_pub <= hi: True)
+    DIP cell=(58, 64, False, 14) | A=-32931869 u:-53495816->-53347690 v:-60194509->-60010628 | f_pub=38 f_new=0 | Route2B_1D_lens=[230, 232] (f_pub <= hi: True)
+    DIP cell=(59, 59, False, 11) | A=-34000731 u:-53456462->-53267275 v:-59363268->-59132396 | f_pub=65 f_new=0 | Route2B_1D_lens=[219, 221] (f_pub <= hi: True)
+    DIP cell=(61, 71, False, 16) | A=-31833675 u:-54533530->-54411956 v:-59614310->-59470812 | f_pub=250 f_new=119 | Route2B_1D_lens=[413, 416] (f_pub <= hi: True)
+    DIP cell=(66, 57, False, 7) | A=-34894890 u:-54939530->-54690277 v:-56885258->-56613346 | f_pub=245 f_new=235 | Route2B_1D_lens=[302, 304] (f_pub <= hi: True)
+    DIP cell=(70, 66, False, 11) | A=-32937580 u:-56486020->-56306496 v:-56508450->-56323798 | f_pub=409 f_new=203 | Route2B_1D_lens=[521, 525] (f_pub <= hi: True)
+    DIP cell=(70, 68, False, 12) | A=-32526964 u:-56574317->-56408893 v:-56613041->-56442889 | f_pub=511 f_new=389 | Route2B_1D_lens=[601, 604] (f_pub <= hi: True)
+==============================================================================
+INDEPENDENT CROSS-CHECKER PASS (ROUTES 2A+2B+2C, ZERO FLOATS, total=96038 ms)
+  XCHECK (72, 44, 24) ri=(54, 72): Step0=27616 (10409430494969/10^17) | FP_ONLY=27680 core=2174280875161 shell=8392635700802 inc=10566916575963/10^17 | R2C=33264/33264 R2A=27680 R2B_resc=64/64 2B_panels=11608
+finished code=0 elapsed=96.24s sampled peak RSS=32720 KiB
